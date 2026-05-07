@@ -1,0 +1,1606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SECAD 2027 — Lima, Perú</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo+Narrow:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy-900: #060d1c;
+    --navy-800: #0a1628;
+    --navy-700: #0f2240;
+    --navy-600: #142b4d;
+    --navy-500: #1d3a66;
+    --silver: #c8d1dc;
+    --silver-mid: #8a99ae;
+    --ivory: #f4f1ea;
+    --paper: #efe9da;
+    --peru: #e63946;
+    --peru-soft: #ff5e6c;
+    --cyan: #5ee5d6;
+    --cyan-soft: rgba(94,229,214,0.18);
+    --line: rgba(200,209,220,0.12);
+    --line-strong: rgba(200,209,220,0.28);
+
+    --font-display: "Archivo Black", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    --font-cond: "Archivo Narrow", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    --font-sans: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  }
+
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--navy-900);
+    color: var(--ivory);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.55;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ==== Background field with subtle grid + radial halos ==== */
+  .field-bg {
+    position: fixed; inset: 0; z-index: 0; pointer-events: none;
+    background:
+      radial-gradient(ellipse 60% 40% at 70% 18%, rgba(94,229,214,0.10), transparent 60%),
+      radial-gradient(ellipse 50% 35% at 18% 78%, rgba(230,57,70,0.08), transparent 65%),
+      radial-gradient(ellipse 80% 60% at 50% 50%, var(--navy-800) 0%, var(--navy-900) 70%);
+  }
+  .field-bg::after {
+    content: "";
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: 80px 80px;
+    mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, black 30%, transparent 80%);
+    opacity: .5;
+  }
+
+  main { position: relative; z-index: 1; }
+
+  /* ==== TOP NAV ==== */
+  .nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 40px;
+    background: linear-gradient(180deg, rgba(6,13,28,.85), rgba(6,13,28,.4));
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid transparent;
+    transition: padding .3s, border-color .3s, background .3s;
+  }
+  .nav.scrolled {
+    padding: 12px 40px;
+    border-bottom-color: var(--line);
+    background: rgba(6,13,28,.92);
+  }
+  .nav-logo { display: flex; align-items: center; gap: 12px; cursor: pointer; }
+  .nav-logo .ring {
+    width: 38px; height: 38px;
+    border-radius: 50%;
+    border: 1.5px solid var(--silver);
+    display: grid; place-items: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .nav-logo .ring::before {
+    content: ""; position: absolute; inset: -10px;
+    background: conic-gradient(from 0deg, transparent, var(--cyan), transparent 60%);
+    animation: spin 6s linear infinite;
+  }
+  .nav-logo .ring::after {
+    content: ""; position: absolute; inset: 3px;
+    background: var(--navy-900);
+    border-radius: 50%;
+  }
+  .nav-logo .ring svg { position: relative; z-index: 1; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .nav-logo .name {
+    font-family: var(--font-display);
+    font-size: 18px;
+    letter-spacing: 0.04em;
+    line-height: 1;
+  }
+  .nav-logo .sub {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--silver-mid);
+    letter-spacing: 0.18em;
+    margin-top: 3px;
+  }
+  .nav-links { display: flex; gap: 4px; align-items: center; }
+  .nav-links a {
+    color: var(--silver);
+    font-size: 13px;
+    text-decoration: none;
+    padding: 8px 14px;
+    border-radius: 999px;
+    transition: color .2s, background .2s;
+    letter-spacing: 0.02em;
+  }
+  .nav-links a:hover { color: var(--ivory); background: rgba(200,209,220,.08); }
+  .nav-cta {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 10px 18px;
+    background: var(--ivory); color: var(--navy-900);
+    border-radius: 999px;
+    font-weight: 600; font-size: 13px;
+    text-decoration: none;
+    transition: transform .2s, background .2s;
+  }
+  .nav-cta:hover { background: var(--cyan); transform: translateY(-1px); }
+  .nav-cta .dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--peru); animation: pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse { 0%,100%{opacity:1;transform:scale(1);} 50%{opacity:.5;transform:scale(1.3);} }
+
+  /* mobile nav */
+  .menu-btn { display: none; background: none; border: 1px solid var(--line-strong); color: var(--ivory); width: 40px; height: 40px; border-radius: 999px; cursor: pointer; }
+
+  /* ==== Side scroll progress ==== */
+  .scroll-rail {
+    position: fixed; left: 24px; top: 50%; transform: translateY(-50%);
+    z-index: 40;
+    display: flex; flex-direction: column; gap: 12px; align-items: center;
+  }
+  .scroll-rail .seg {
+    width: 2px; height: 28px;
+    background: var(--line-strong); border-radius: 2px;
+    cursor: pointer;
+    transition: background .25s, height .25s;
+  }
+  .scroll-rail .seg.active { background: var(--cyan); height: 48px; }
+  .scroll-rail .label {
+    font-family: var(--font-mono); font-size: 10px;
+    color: var(--silver-mid); letter-spacing: 0.2em;
+    writing-mode: vertical-rl; transform: rotate(180deg);
+    margin-top: 12px;
+  }
+
+  /* ==== HERO ==== */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    padding: 140px 80px 80px;
+    display: flex; flex-direction: column; justify-content: space-between;
+    overflow: hidden;
+  }
+  .hero-tag {
+    font-family: var(--font-mono);
+    font-size: 12px; letter-spacing: 0.3em;
+    color: var(--silver-mid);
+    display: flex; align-items: center; gap: 16px;
+    margin-bottom: 36px;
+  }
+  .hero-tag .bar { width: 40px; height: 1px; background: var(--silver-mid); }
+  .hero-tag .live {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 4px 10px;
+    border: 1px solid var(--cyan); color: var(--cyan); border-radius: 999px;
+    font-size: 10px;
+  }
+  .hero-tag .live .dot {
+    width: 6px; height: 6px; border-radius: 50%; background: var(--cyan);
+    animation: pulse 1.6s infinite;
+  }
+
+  .hero-title {
+    font-family: var(--font-display);
+    font-size: clamp(72px, 11vw, 184px);
+    line-height: 0.86;
+    letter-spacing: -0.03em;
+    color: var(--ivory);
+    text-wrap: balance;
+  }
+  .hero-title .row { display: block; }
+  .hero-title .accent {
+    background: linear-gradient(90deg, var(--cyan), #b9f5eb);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    font-style: italic;
+    font-family: "Archivo Narrow", serif;
+    font-weight: 700;
+  }
+  .hero-title .underline {
+    display: inline-block; position: relative;
+  }
+  .hero-title .underline::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: 0.08em;
+    height: 6px; background: var(--peru);
+    transform-origin: left;
+    animation: drawline 1.4s .6s ease-out backwards;
+  }
+  @keyframes drawline { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+  .hero-bottom {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 60px;
+    margin-top: 60px;
+    align-items: end;
+  }
+  .hero-lede {
+    color: var(--silver);
+    font-size: 17px;
+    max-width: 560px;
+    line-height: 1.6;
+  }
+  .hero-cta-row {
+    display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px;
+  }
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 12px;
+    padding: 16px 24px;
+    background: var(--ivory); color: var(--navy-900);
+    border-radius: 999px;
+    font-weight: 600; font-size: 14px;
+    text-decoration: none; border: none; cursor: pointer;
+    transition: background .2s, transform .2s;
+  }
+  .btn-primary:hover { background: var(--cyan); transform: translateY(-2px); }
+  .btn-primary .arrow {
+    width: 28px; height: 28px; border-radius: 50%; background: var(--navy-900);
+    display: grid; place-items: center; color: var(--ivory);
+    transition: transform .25s;
+  }
+  .btn-primary:hover .arrow { transform: rotate(-45deg); background: var(--peru); }
+
+  .btn-ghost {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 16px 24px;
+    background: transparent; color: var(--ivory);
+    border: 1px solid var(--line-strong); border-radius: 999px;
+    font-weight: 500; font-size: 14px; text-decoration: none; cursor: pointer;
+    transition: border-color .2s, color .2s;
+  }
+  .btn-ghost:hover { border-color: var(--cyan); color: var(--cyan); }
+
+  .hero-card {
+    background: linear-gradient(180deg, rgba(20,43,77,.6), rgba(15,34,64,.3));
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    padding: 28px;
+    backdrop-filter: blur(12px);
+  }
+  .hero-card .label {
+    font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.2em;
+    color: var(--silver-mid); margin-bottom: 12px;
+  }
+  .hero-card .countdown {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 8px; margin-bottom: 18px;
+  }
+  .countdown .cell {
+    background: rgba(6,13,28,.6); border: 1px solid var(--line);
+    border-radius: 14px; padding: 14px 8px;
+    text-align: center;
+  }
+  .countdown .num {
+    font-family: var(--font-display); font-size: 28px;
+    color: var(--ivory); line-height: 1;
+  }
+  .countdown .unit {
+    font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.2em;
+    color: var(--silver-mid); margin-top: 6px;
+  }
+  .hero-card .meta {
+    display: flex; justify-content: space-between; align-items: center;
+    border-top: 1px dashed var(--line-strong); padding-top: 14px;
+  }
+  .hero-card .meta .item .k {
+    font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.18em;
+    color: var(--silver-mid);
+  }
+  .hero-card .meta .item .v {
+    font-size: 13px; color: var(--ivory); margin-top: 4px; font-weight: 500;
+  }
+
+  /* big floating logo silhouette */
+  .hero-logo-bg {
+    position: absolute;
+    right: -120px; top: 80px;
+    width: 720px; height: 720px;
+    pointer-events: none;
+    opacity: 0.18;
+    z-index: 0;
+    animation: drift 18s ease-in-out infinite;
+  }
+  @keyframes drift {
+    0%,100% { transform: translateY(0) rotate(-3deg); }
+    50% { transform: translateY(-30px) rotate(2deg); }
+  }
+  .hero > * { position: relative; z-index: 1; }
+
+  /* marquee strip */
+  .marquee {
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    overflow: hidden;
+    background: rgba(6,13,28,.6);
+  }
+  .marquee-track {
+    display: flex; gap: 60px;
+    padding: 18px 0;
+    animation: marquee 36s linear infinite;
+    width: max-content;
+  }
+  .marquee-track span {
+    font-family: var(--font-mono); font-size: 13px; letter-spacing: 0.2em;
+    color: var(--silver); white-space: nowrap;
+    display: inline-flex; align-items: center; gap: 60px;
+  }
+  .marquee-track span::after {
+    content: "✦"; color: var(--peru);
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* ==== SECTION SHELL ==== */
+  section { padding: 140px 80px; position: relative; }
+  .section-head {
+    display: flex; align-items: flex-end; justify-content: space-between;
+    margin-bottom: 80px;
+    gap: 40px;
+    flex-wrap: wrap;
+  }
+  .section-eyebrow {
+    font-family: var(--font-mono);
+    font-size: 11px; letter-spacing: 0.25em;
+    color: var(--peru);
+    margin-bottom: 16px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .section-eyebrow .num {
+    width: 28px; height: 28px; border-radius: 50%;
+    background: var(--peru); color: var(--ivory);
+    display: grid; place-items: center;
+    font-size: 11px; font-weight: 700;
+  }
+  .section-title {
+    font-family: var(--font-display);
+    font-size: clamp(44px, 6vw, 84px);
+    line-height: 0.92;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+    max-width: 14ch;
+  }
+  .section-title em {
+    color: var(--cyan); font-style: italic;
+    font-family: var(--font-cond); font-weight: 700;
+  }
+  .section-side {
+    max-width: 380px;
+    color: var(--silver); font-size: 15px;
+  }
+
+  /* ==== ABOUT / SCIENTIFIC SCOPE ==== */
+  .about-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 40px; align-items: stretch;
+  }
+  .about-image {
+    border-radius: 24px; overflow: hidden;
+    border: 1px solid var(--line);
+    aspect-ratio: 4/5;
+    position: relative;
+    background: var(--navy-700);
+  }
+  .about-image img {
+    width: 100%; height: 100%; object-fit: cover;
+    filter: saturate(0.85) contrast(1.05);
+    transition: transform 1s;
+  }
+  .about-image:hover img { transform: scale(1.04); }
+  .about-image .overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(180deg, transparent 40%, rgba(6,13,28,.85));
+  }
+  .about-image .badge {
+    position: absolute; left: 24px; bottom: 24px;
+    font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.2em;
+    color: var(--ivory);
+    display: flex; align-items: center; gap: 8px;
+  }
+  .about-image .badge .dot { width: 6px; height: 6px; background: var(--cyan); border-radius: 50%; }
+
+  .stat-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .stat-card {
+    background: rgba(20,43,77,.4);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 28px;
+    transition: border-color .3s, transform .3s;
+  }
+  .stat-card:hover { border-color: var(--cyan); transform: translateY(-4px); }
+  .stat-num {
+    font-family: var(--font-display);
+    font-size: 64px; line-height: 0.9;
+    color: var(--ivory);
+    letter-spacing: -0.03em;
+  }
+  .stat-num em { color: var(--cyan); font-style: normal; }
+  .stat-label {
+    font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.18em;
+    color: var(--silver-mid); margin-top: 14px;
+  }
+  .stat-desc {
+    color: var(--silver); font-size: 13px;
+    margin-top: 8px; line-height: 1.5;
+  }
+
+  /* ==== KEYNOTES ==== */
+  .keynote-section {
+    background: linear-gradient(180deg, transparent, rgba(20,43,77,.3), transparent);
+  }
+  .keynotes {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+  }
+  .keynote {
+    background: var(--navy-800);
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    padding: 28px;
+    transition: border-color .3s, background .3s;
+    position: relative; overflow: hidden;
+  }
+  .keynote::before {
+    content: ""; position: absolute;
+    top: -40px; right: -40px;
+    width: 140px; height: 140px;
+    border: 1px solid var(--line-strong);
+    border-radius: 50%;
+    transition: transform .5s;
+  }
+  .keynote:hover { border-color: var(--cyan); background: var(--navy-700); }
+  .keynote:hover::before { transform: scale(1.4); border-color: var(--cyan); }
+
+  .keynote .photo {
+    width: 80px; height: 80px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--navy-500), var(--navy-700));
+    display: grid; place-items: center;
+    font-family: var(--font-display); font-size: 28px; color: var(--ivory);
+    margin-bottom: 24px;
+    border: 2px solid var(--line-strong);
+  }
+  .keynote .name {
+    font-family: var(--font-display); font-size: 22px; line-height: 1.1;
+    margin-bottom: 8px;
+  }
+  .keynote .role {
+    font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.15em;
+    color: var(--cyan); margin-bottom: 14px; text-transform: uppercase;
+  }
+  .keynote .topic {
+    color: var(--silver); font-size: 14px; line-height: 1.5;
+    border-top: 1px dashed var(--line-strong); padding-top: 14px;
+  }
+  .keynote .index {
+    position: absolute; top: 28px; right: 28px;
+    font-family: var(--font-mono); font-size: 11px;
+    color: var(--silver-mid); letter-spacing: 0.15em;
+    z-index: 1;
+  }
+
+  /* ==== PROGRAM TIMELINE ==== */
+  .program {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 60px;
+  }
+  .program-image {
+    position: relative; border-radius: 24px; overflow: hidden;
+    aspect-ratio: 1/1; border: 1px solid var(--line);
+  }
+  .program-image img {
+    width: 100%; height: 100%; object-fit: cover;
+    filter: hue-rotate(-10deg) saturate(0.9);
+  }
+  .program-image .info {
+    position: absolute; bottom: 24px; left: 24px; right: 24px;
+    background: rgba(6,13,28,.85); backdrop-filter: blur(8px);
+    border: 1px solid var(--line-strong); border-radius: 16px;
+    padding: 18px;
+  }
+  .program-image .info .row {
+    display: flex; justify-content: space-between;
+    font-family: var(--font-mono); font-size: 11px;
+    color: var(--silver); padding: 6px 0;
+    border-bottom: 1px dashed var(--line);
+  }
+  .program-image .info .row:last-child { border: none; }
+  .program-image .info .row .v { color: var(--ivory); font-weight: 600; }
+
+  .timeline { list-style: none; }
+  .timeline li {
+    display: grid; grid-template-columns: 90px 1fr;
+    gap: 24px; padding: 24px 0;
+    border-top: 1px solid var(--line);
+    transition: padding-left .3s;
+  }
+  .timeline li:hover { padding-left: 12px; }
+  .timeline li:hover .day { color: var(--cyan); }
+  .timeline li:last-child { border-bottom: 1px solid var(--line); }
+  .timeline .day {
+    font-family: var(--font-display); font-size: 28px;
+    color: var(--ivory); line-height: 1;
+    transition: color .3s;
+  }
+  .timeline .day .month {
+    font-family: var(--font-mono); font-size: 10px;
+    color: var(--silver-mid); letter-spacing: 0.15em;
+    display: block; margin-top: 8px;
+  }
+  .timeline .desc h4 {
+    font-family: var(--font-cond); font-weight: 700;
+    font-size: 20px; margin-bottom: 6px; letter-spacing: 0.01em;
+  }
+  .timeline .desc p {
+    font-size: 13px; color: var(--silver); line-height: 1.5;
+  }
+
+  /* ==== FEES ==== */
+  .fees-tabs {
+    display: inline-flex; padding: 4px;
+    background: var(--navy-800); border: 1px solid var(--line);
+    border-radius: 999px;
+    margin-bottom: 40px;
+  }
+  .fees-tabs button {
+    padding: 12px 28px;
+    background: transparent; border: none; color: var(--silver);
+    font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.15em;
+    border-radius: 999px; cursor: pointer; transition: all .2s;
+  }
+  .fees-tabs button.active { background: var(--ivory); color: var(--navy-900); }
+
+  .fees-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+  .fee-card {
+    background: var(--navy-800);
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    padding: 36px;
+    position: relative; overflow: hidden;
+  }
+  .fee-card.featured {
+    background: var(--ivory); color: var(--navy-900);
+    border-color: var(--ivory);
+  }
+  .fee-card.featured::before {
+    content: "MOST ATTENDED"; position: absolute; top: 28px; right: 28px;
+    background: var(--peru); color: var(--ivory);
+    font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.18em;
+    padding: 5px 10px; border-radius: 4px;
+  }
+  .fee-card h3 {
+    font-family: var(--font-display); font-size: 26px;
+    margin-bottom: 6px;
+  }
+  .fee-card .region {
+    font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.18em;
+    opacity: 0.6; margin-bottom: 28px;
+  }
+  .fee-list { list-style: none; }
+  .fee-list li {
+    display: grid; grid-template-columns: 1fr auto;
+    align-items: baseline;
+    padding: 14px 0;
+    border-top: 1px dashed currentColor;
+    border-color: rgba(200,209,220,.2);
+    font-size: 13px;
+  }
+  .fee-card.featured .fee-list li { border-color: rgba(10,22,40,.15); }
+  .fee-list li .label-l { line-height: 1.3; padding-right: 16px; }
+  .fee-list li .price {
+    font-family: var(--font-display); font-size: 22px;
+    letter-spacing: -0.02em;
+  }
+  .fee-list li .price .currency {
+    font-family: var(--font-mono); font-size: 10px;
+    opacity: .6; margin-right: 4px; vertical-align: super;
+  }
+
+  /* ==== VENUE ==== */
+  .venue {
+    display: grid; grid-template-columns: 1.2fr 1fr;
+    gap: 40px;
+  }
+  .venue-map {
+    position: relative;
+    border: 1px solid var(--line); border-radius: 24px;
+    overflow: hidden; aspect-ratio: 1.4/1;
+    background:
+      radial-gradient(circle at 60% 40%, rgba(94,229,214,0.15), transparent 50%),
+      var(--navy-800);
+  }
+  .venue-map svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .venue-map .pin {
+    position: absolute;
+    left: 56%; top: 44%;
+    transform: translate(-50%, -50%);
+  }
+  .venue-map .pin .core {
+    width: 18px; height: 18px;
+    background: var(--peru);
+    border: 3px solid var(--ivory);
+    border-radius: 50%;
+    position: relative; z-index: 2;
+  }
+  .venue-map .pin .ring {
+    position: absolute; left: 50%; top: 50%;
+    width: 60px; height: 60px;
+    border: 2px solid var(--peru);
+    border-radius: 50%;
+    transform: translate(-50%,-50%);
+    animation: ringExpand 2.5s ease-out infinite;
+  }
+  @keyframes ringExpand {
+    0% { width: 18px; height: 18px; opacity: 1; }
+    100% { width: 120px; height: 120px; opacity: 0; }
+  }
+  .venue-map .city-label {
+    position: absolute; left: 56%; top: 44%;
+    transform: translate(20px, -28px);
+    background: var(--navy-900); border: 1px solid var(--line-strong);
+    padding: 8px 12px; border-radius: 8px;
+    font-family: var(--font-mono); font-size: 11px;
+    letter-spacing: 0.15em;
+  }
+
+  .venue-info {
+    display: flex; flex-direction: column; gap: 20px;
+  }
+  .venue-card {
+    background: rgba(20,43,77,.4);
+    border: 1px solid var(--line); border-radius: 20px;
+    padding: 24px;
+  }
+  .venue-card .k {
+    font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.2em;
+    color: var(--cyan); margin-bottom: 10px;
+  }
+  .venue-card .v {
+    font-family: var(--font-cond); font-size: 22px; line-height: 1.3;
+    color: var(--ivory); margin-bottom: 8px; font-weight: 600;
+  }
+  .venue-card p { color: var(--silver); font-size: 13px; }
+  .venue-card .org-list {
+    list-style: none; margin-top: 14px; display: flex; flex-direction: column; gap: 8px;
+  }
+  .venue-card .org-list li {
+    font-size: 13px; color: var(--silver);
+    padding-left: 16px; position: relative;
+  }
+  .venue-card .org-list li::before {
+    content: "▸"; position: absolute; left: 0; color: var(--peru);
+  }
+
+  /* ==== COMMITTEE ==== */
+  .committee-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+  }
+  .committee-card {
+    background: rgba(20,43,77,.3);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 24px;
+    transition: all .3s;
+  }
+  .committee-card:hover {
+    background: var(--navy-700); border-color: var(--cyan);
+    transform: translateY(-4px);
+  }
+  .committee-card .role {
+    font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.18em;
+    color: var(--cyan); text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+  .committee-card .name {
+    font-family: var(--font-cond); font-weight: 700;
+    font-size: 18px; line-height: 1.2; color: var(--ivory);
+    margin-bottom: 6px;
+  }
+  .committee-card .deg {
+    font-family: var(--font-mono); font-size: 11px;
+    color: var(--silver-mid);
+  }
+  .committee-card .bar {
+    width: 24px; height: 2px; background: var(--peru);
+    margin-bottom: 14px;
+  }
+
+  /* ==== REGISTER CTA ==== */
+  .register-cta {
+    background: linear-gradient(135deg, var(--navy-700), var(--navy-800));
+    border: 1px solid var(--line-strong);
+    border-radius: 32px;
+    padding: 80px 60px;
+    position: relative; overflow: hidden;
+    text-align: center;
+  }
+  .register-cta::before {
+    content: ""; position: absolute;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, var(--cyan-soft), transparent 60%);
+    left: -200px; top: -200px;
+    animation: drift 12s ease-in-out infinite;
+  }
+  .register-cta::after {
+    content: ""; position: absolute;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(230,57,70,.18), transparent 60%);
+    right: -150px; bottom: -200px;
+    animation: drift 14s ease-in-out infinite reverse;
+  }
+  .register-cta > * { position: relative; z-index: 1; }
+  .register-cta h2 {
+    font-family: var(--font-display);
+    font-size: clamp(44px, 6vw, 84px);
+    line-height: 0.95; letter-spacing: -0.025em;
+    margin-bottom: 20px;
+  }
+  .register-cta p {
+    color: var(--silver); max-width: 580px; margin: 0 auto 36px;
+    font-size: 16px;
+  }
+  .steps {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 18px;
+    max-width: 760px; margin: 50px auto 0;
+    text-align: left;
+  }
+  .step {
+    background: rgba(6,13,28,.6);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 24px;
+  }
+  .step .n {
+    font-family: var(--font-display); font-size: 36px;
+    color: var(--cyan); line-height: 1;
+    margin-bottom: 10px;
+  }
+  .step h4 {
+    font-family: var(--font-cond); font-weight: 700;
+    font-size: 18px; margin-bottom: 8px;
+  }
+  .step ul { list-style: none; }
+  .step li {
+    font-size: 13px; color: var(--silver); padding: 4px 0 4px 14px;
+    position: relative; line-height: 1.5;
+  }
+  .step li::before {
+    content: ""; position: absolute; left: 0; top: 11px;
+    width: 6px; height: 1px; background: var(--peru);
+  }
+
+  /* ==== FOOTER ==== */
+  footer {
+    border-top: 1px solid var(--line);
+    padding: 80px 80px 40px;
+    background: var(--navy-900);
+    position: relative; z-index: 1;
+  }
+  .foot-grid {
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 40px; margin-bottom: 60px;
+  }
+  .foot-brand h3 {
+    font-family: var(--font-display); font-size: 32px;
+    margin-bottom: 12px;
+  }
+  .foot-brand p {
+    color: var(--silver); font-size: 14px; max-width: 320px;
+  }
+  .foot-col h5 {
+    font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.2em;
+    color: var(--silver-mid); margin-bottom: 16px;
+  }
+  .foot-col a, .foot-col li {
+    display: block; color: var(--silver); font-size: 13px;
+    text-decoration: none; padding: 4px 0;
+    transition: color .2s;
+  }
+  .foot-col a:hover { color: var(--cyan); }
+  .foot-bar {
+    border-top: 1px solid var(--line);
+    padding-top: 24px;
+    display: flex; justify-content: space-between; align-items: center;
+    font-family: var(--font-mono); font-size: 11px; color: var(--silver-mid);
+    letter-spacing: 0.1em;
+  }
+  .foot-bar a { color: var(--silver-mid); text-decoration: none; }
+  .foot-bar a:hover { color: var(--cyan); }
+
+  /* ==== Reveal animations ==== */
+  .reveal {
+    opacity: 0; transform: translateY(40px);
+    transition: opacity 1s cubic-bezier(.2,.7,.3,1), transform 1s cubic-bezier(.2,.7,.3,1);
+  }
+  .reveal.in { opacity: 1; transform: none; }
+  .reveal-stagger > * {
+    opacity: 0; transform: translateY(30px);
+    transition: opacity .8s cubic-bezier(.2,.7,.3,1), transform .8s cubic-bezier(.2,.7,.3,1);
+  }
+  .reveal-stagger.in > *:nth-child(1) { transition-delay: .05s; }
+  .reveal-stagger.in > *:nth-child(2) { transition-delay: .15s; }
+  .reveal-stagger.in > *:nth-child(3) { transition-delay: .25s; }
+  .reveal-stagger.in > *:nth-child(4) { transition-delay: .35s; }
+  .reveal-stagger.in > *:nth-child(5) { transition-delay: .45s; }
+  .reveal-stagger.in > *:nth-child(6) { transition-delay: .55s; }
+  .reveal-stagger.in > *:nth-child(7) { transition-delay: .65s; }
+  .reveal-stagger.in > *:nth-child(8) { transition-delay: .75s; }
+  .reveal-stagger.in > * { opacity: 1; transform: none; }
+
+  /* hero word fly-in */
+  .hero-title .row {
+    overflow: hidden; padding-bottom: 0.05em;
+  }
+  .hero-title .row > span {
+    display: inline-block;
+    transform: translateY(110%);
+    animation: rise .9s cubic-bezier(.2,.7,.3,1) forwards;
+  }
+  .hero-title .row.r2 > span { animation-delay: .12s; }
+  .hero-title .row.r3 > span { animation-delay: .24s; }
+  @keyframes rise { to { transform: translateY(0); } }
+
+  /* ==== RESPONSIVE ==== */
+  @media (max-width: 1100px) {
+    .hero { padding: 120px 32px 60px; }
+    section { padding: 100px 32px; }
+    footer { padding: 60px 32px 32px; }
+    .nav { padding: 14px 24px; }
+    .nav.scrolled { padding: 10px 24px; }
+    .hero-bottom { grid-template-columns: 1fr; gap: 40px; }
+    .keynotes { grid-template-columns: 1fr; }
+    .program { grid-template-columns: 1fr; }
+    .fees-grid { grid-template-columns: 1fr; }
+    .venue { grid-template-columns: 1fr; }
+    .committee-grid { grid-template-columns: repeat(2, 1fr); }
+    .about-grid { grid-template-columns: 1fr; }
+    .foot-grid { grid-template-columns: 1fr 1fr; }
+    .scroll-rail { display: none; }
+    .nav-links { display: none; }
+    .menu-btn { display: grid; place-items: center; }
+    .nav-cta .lbl { display: none; }
+    .hero-logo-bg { width: 480px; height: 480px; right: -180px; top: 200px; opacity: .12; }
+    .steps { grid-template-columns: 1fr; }
+    .register-cta { padding: 50px 24px; }
+  }
+  @media (max-width: 600px) {
+    .hero-tag { font-size: 10px; gap: 10px; }
+    .committee-grid { grid-template-columns: 1fr; }
+    .foot-grid { grid-template-columns: 1fr; }
+    .foot-bar { flex-direction: column; gap: 12px; text-align: center; }
+    .timeline li { grid-template-columns: 70px 1fr; gap: 14px; }
+    .stat-grid { grid-template-columns: 1fr; }
+    .stat-num { font-size: 48px; }
+  }
+
+  /* mobile menu drawer */
+  .mobile-drawer {
+    position: fixed; inset: 0; z-index: 99;
+    background: var(--navy-900);
+    padding: 80px 32px 32px;
+    display: flex; flex-direction: column; gap: 4px;
+    transform: translateY(-100%);
+    transition: transform .4s cubic-bezier(.7,0,.3,1);
+  }
+  .mobile-drawer.open { transform: translateY(0); }
+  .mobile-drawer a {
+    color: var(--ivory); text-decoration: none;
+    font-family: var(--font-display); font-size: 32px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .mobile-drawer .close {
+    position: absolute; top: 24px; right: 24px;
+    background: none; border: 1px solid var(--line-strong);
+    color: var(--ivory); width: 40px; height: 40px;
+    border-radius: 50%; cursor: pointer; font-size: 20px;
+  }
+
+  /* horizontal lines decoration */
+  .corner-tick {
+    position: absolute; top: 100px; left: 80px;
+    font-family: var(--font-mono); font-size: 10px;
+    letter-spacing: 0.2em; color: var(--silver-mid);
+    z-index: 2;
+  }
+  @media (max-width: 1100px) {
+    .corner-tick { left: 32px; top: 88px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="field-bg"></div>
+
+<!-- ==== NAV ==== -->
+<nav class="nav" id="nav">
+  <div class="nav-logo" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+    <div class="ring">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+        <path d="M3 12c0 4.97 4.03 9 9 9s9-4.03 9-9c0-3-1-5.5-3-7" stroke="#c8d1dc" stroke-width="1.4" stroke-linecap="round"/>
+        <path d="M5 8c2-2.5 5-3.5 8-2.5" stroke="#5ee5d6" stroke-width="1.4" stroke-linecap="round"/>
+        <circle cx="16" cy="9" r="1" fill="#e63946"/>
+      </svg>
+    </div>
+    <div>
+      <div class="name">SECAD</div>
+      <div class="sub">2027 / LIMA · PERÚ</div>
+    </div>
+  </div>
+  <div class="nav-links">
+    <a href="#about">Scope</a>
+    <a href="#keynotes">Keynotes</a>
+    <a href="#program">Program</a>
+    <a href="#fees">Fees</a>
+    <a href="#venue">Venue</a>
+    <a href="#committee">Committee</a>
+  </div>
+  <a class="nav-cta" href="#register">
+    <span class="dot"></span>
+    <span class="lbl">Register Now</span>
+  </a>
+  <button class="menu-btn" id="menuBtn" aria-label="Open menu">
+    <svg width="18" height="14" viewBox="0 0 18 14" fill="none">
+      <path d="M0 1h18M0 7h18M0 13h12" stroke="currentColor" stroke-width="1.5"/>
+    </svg>
+  </button>
+</nav>
+
+<div class="mobile-drawer" id="drawer">
+  <button class="close" id="closeBtn">×</button>
+  <a href="#about">Scope</a>
+  <a href="#keynotes">Keynotes</a>
+  <a href="#program">Program</a>
+  <a href="#fees">Fees</a>
+  <a href="#venue">Venue</a>
+  <a href="#committee">Committee</a>
+  <a href="#register">Register</a>
+</div>
+
+<!-- ==== Side scroll rail ==== -->
+<div class="scroll-rail" id="rail">
+  <div class="seg active" data-target="hero"></div>
+  <div class="seg" data-target="about"></div>
+  <div class="seg" data-target="keynotes"></div>
+  <div class="seg" data-target="program"></div>
+  <div class="seg" data-target="fees"></div>
+  <div class="seg" data-target="venue"></div>
+  <div class="seg" data-target="committee"></div>
+  <div class="seg" data-target="register"></div>
+  <div class="label">SCROLL</div>
+</div>
+
+<main>
+
+  <!-- ==== HERO ==== -->
+  <section class="hero" id="hero">
+    <div class="corner-tick">[01] · 11<sup>TH</sup> INTERNATIONAL MEETING</div>
+
+    <!-- Big circular silhouette logo -->
+    <svg class="hero-logo-bg" viewBox="0 0 400 400" fill="none" aria-hidden="true">
+      <circle cx="200" cy="200" r="170" stroke="#c8d1dc" stroke-width="0.5" stroke-dasharray="2 4"/>
+      <circle cx="200" cy="200" r="140" stroke="#5ee5d6" stroke-width="0.4"/>
+      <!-- Stylized swimming creature path -->
+      <path d="M70 200 Q 100 110 200 90 T 330 200 Q 320 290 220 310 T 70 200 Z" stroke="#c8d1dc" stroke-width="1" fill="none"/>
+      <!-- Vertebra ticks along curve -->
+      <g stroke="#c8d1dc" stroke-width="1">
+        <line x1="80" y1="180" x2="78" y2="170"/>
+        <line x1="100" y1="140" x2="96" y2="132"/>
+        <line x1="140" y1="110" x2="136" y2="100"/>
+        <line x1="190" y1="92" x2="190" y2="80"/>
+        <line x1="240" y1="98" x2="244" y2="86"/>
+        <line x1="290" y1="130" x2="296" y2="122"/>
+        <line x1="320" y1="180" x2="328" y2="174"/>
+        <line x1="320" y1="220" x2="328" y2="226"/>
+        <line x1="290" y1="270" x2="296" y2="278"/>
+        <line x1="240" y1="300" x2="244" y2="312"/>
+        <line x1="190" y1="306" x2="190" y2="318"/>
+        <line x1="140" y1="290" x2="136" y2="300"/>
+        <line x1="100" y1="260" x2="96" y2="268"/>
+        <line x1="80" y1="220" x2="78" y2="230"/>
+      </g>
+      <text x="200" y="195" text-anchor="middle" fill="#c8d1dc" font-family="Archivo Black" font-size="56" letter-spacing="2">SECAD</text>
+      <text x="200" y="220" text-anchor="middle" fill="#c8d1dc" font-family="JetBrains Mono" font-size="11" letter-spacing="6">LIMA · PERÚ · 2027</text>
+    </svg>
+
+    <div class="hero-tag">
+      <span class="bar"></span>
+      <span>JUN 22 — JUL 02 / 2027</span>
+      <span class="live"><span class="dot"></span>EARLY BIRD OPEN</span>
+    </div>
+
+    <h1 class="hero-title">
+      <span class="row"><span>Tetrapods,</span></span>
+      <span class="row r2"><span>back to the <span class="accent">deep</span></span></span>
+      <span class="row r3"><span><span class="underline">in Lima.</span></span></span>
+    </h1>
+
+    <div class="hero-bottom">
+      <div>
+        <p class="hero-lede">
+          The <strong>11<sup>th</sup> International Meeting on Secondary Adaptation of Tetrapods to Life in Water</strong> brings the global paleontology community to Lima for ten days of keynotes, fieldwork, workshops and the longest-running conversation about how vertebrates went back to the sea.
+        </p>
+        <div class="hero-cta-row">
+          <a class="btn-primary" href="#register">
+            Register now
+            <span class="arrow">
+              <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 10 L10 2 M5 2 H10 V7" stroke="currentColor" stroke-width="1.5"/></svg>
+            </span>
+          </a>
+          <a class="btn-ghost" href="#program">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="1.5"/></svg>
+            View program
+          </a>
+          <a class="btn-ghost" href="#" download>
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 1v9m0 0L3 6m4 4l4-4M1 13h12" stroke="currentColor" stroke-width="1.5"/></svg>
+            Preliminary PDF
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <div class="label">EARLY BIRD CLOSES IN</div>
+        <div class="countdown" id="countdown">
+          <div class="cell"><div class="num" id="cd-d">—</div><div class="unit">DAYS</div></div>
+          <div class="cell"><div class="num" id="cd-h">—</div><div class="unit">HRS</div></div>
+          <div class="cell"><div class="num" id="cd-m">—</div><div class="unit">MIN</div></div>
+          <div class="cell"><div class="num" id="cd-s">—</div><div class="unit">SEC</div></div>
+        </div>
+        <div class="meta">
+          <div class="item"><div class="k">CITY</div><div class="v">Lima, Perú</div></div>
+          <div class="item"><div class="k">VENUE</div><div class="v">UNMSM · Jesús María</div></div>
+          <div class="item"><div class="k">EDITION</div><div class="v">11<sup>th</sup> SECAD</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- marquee strip -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>Mosasaurs</span><span>Cetaceans</span><span>Ichthyosaurs</span><span>Pinnipeds</span><span>Sirenians</span><span>Plesiosaurs</span><span>Crocodyliforms</span><span>Sea Turtles</span><span>Hesperornithes</span><span>Penguins</span>
+      <span>Mosasaurs</span><span>Cetaceans</span><span>Ichthyosaurs</span><span>Pinnipeds</span><span>Sirenians</span><span>Plesiosaurs</span><span>Crocodyliforms</span><span>Sea Turtles</span><span>Hesperornithes</span><span>Penguins</span>
+    </div>
+  </div>
+
+  <!-- ==== ABOUT / SCIENTIFIC SCOPE ==== -->
+  <section id="about">
+    <div class="section-head reveal">
+      <div>
+        <div class="section-eyebrow"><span class="num">01</span>SCIENTIFIC SCOPE</div>
+        <h2 class="section-title">Where evolution returned <em>to the water.</em></h2>
+      </div>
+      <div class="section-side">
+        SECAD is the world reference meeting for researchers studying how terrestrial tetrapods independently re-conquered aquatic environments — from Triassic ichthyosaurs to modern cetaceans. Lima 2027 will be the eleventh chapter, hosted from one of the richest fossil coastlines on Earth.
+      </div>
+    </div>
+
+    <div class="about-grid reveal-stagger">
+      <div class="about-image">
+        <img src="assets/whale-fish.jpg" alt="Marine tetrapod" />
+        <div class="overlay"></div>
+        <div class="badge"><span class="dot"></span>SACACO · MIOCENE COAST · PERÚ</div>
+      </div>
+
+      <div class="stat-grid">
+        <div class="stat-card">
+          <div class="stat-num"><em>10</em>D</div>
+          <div class="stat-label">PROGRAM</div>
+          <div class="stat-desc">Three-day symposium plus workshops, museum visits and a Pisco-Ica fieldtrip.</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num"><em>06</em></div>
+          <div class="stat-label">KEYNOTE SPEAKERS</div>
+          <div class="stat-desc">Leading researchers across cetaceans, ichthyosaurs, sirenians and crocodyliforms.</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">+<em>40</em></div>
+          <div class="stat-label">COUNTRIES</div>
+          <div class="stat-desc">A truly global community gathering on the Pacific coast of South America.</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">11<em>th</em></div>
+          <div class="stat-label">EDITION</div>
+          <div class="stat-desc">Continuing the SECAD legacy founded to bring the field together every two years.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==== KEYNOTES ==== -->
+  <section id="keynotes" class="keynote-section">
+    <div class="section-head reveal">
+      <div>
+        <div class="section-eyebrow"><span class="num">02</span>KEYNOTE SPEAKERS</div>
+        <h2 class="section-title">Six voices shaping the <em>field today.</em></h2>
+      </div>
+      <div class="section-side">
+        Confirmed speakers will deliver the central lectures of the symposium. Their work spans the molecular, morphological and ecological dimensions of secondary aquatic adaptation.
+      </div>
+    </div>
+
+    <div class="keynotes reveal-stagger">
+      <article class="keynote">
+        <span class="index">K · 01</span>
+        <div class="photo">DF</div>
+        <div class="role">Cambridge / UK</div>
+        <h3 class="name">Dr. Daniel Field</h3>
+        <p class="topic">Avian evolutionary radiations and the mesozoic origins of marine birds.</p>
+      </article>
+      <article class="keynote">
+        <span class="index">K · 02</span>
+        <div class="photo">MB</div>
+        <div class="role">CONICET / Argentina</div>
+        <h3 class="name">Dr. Mónica Buono</h3>
+        <p class="topic">Mysticeti diversification and feeding ecology along the Patagonian shelf.</p>
+      </article>
+      <article class="keynote">
+        <span class="index">K · 03</span>
+        <div class="photo">JP</div>
+        <div class="role">U. Magallanes / Chile</div>
+        <h3 class="name">Dr. Judith Pardo</h3>
+        <p class="topic">Ichthyosaur paleobiology and high-latitude marine ecosystems.</p>
+      </article>
+      <article class="keynote">
+        <span class="index">K · 04</span>
+        <div class="photo">JV</div>
+        <div class="role">NHM Los Angeles / USA</div>
+        <h3 class="name">Dr. Jorge Vélez-Juarbe</h3>
+        <p class="topic">Sirenian and odontocete radiations of the Caribbean and Pacific.</p>
+      </article>
+      <article class="keynote">
+        <span class="index">K · 05</span>
+        <div class="photo">PB</div>
+        <div class="role">MLP / Argentina</div>
+        <h3 class="name">Dr. Paula Bona</h3>
+        <p class="topic">Paleogene crocodyliform evolution and marine niche occupation.</p>
+      </article>
+      <article class="keynote">
+        <span class="index">K · 06</span>
+        <div class="photo">EA</div>
+        <div class="role">MfN Berlin / Germany</div>
+        <h3 class="name">Dr. Eli Amson</h3>
+        <p class="topic">Bone microstructure as a window into aquatic adaptation across taxa.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ==== PROGRAM ==== -->
+  <section id="program">
+    <div class="section-head reveal">
+      <div>
+        <div class="section-eyebrow"><span class="num">03</span>PROGRAM</div>
+        <h2 class="section-title">Ten days, three formats, <em>one ocean.</em></h2>
+      </div>
+      <div class="section-side">
+        Mornings of plenary lectures, afternoons of contributed talks and posters, plus optional pre-symposium workshops and a multi-day fieldtrip to the Pisco-Ica desert — among the world's richest Cenozoic marine fossil records.
+      </div>
+    </div>
+
+    <div class="program reveal-stagger">
+      <div class="program-image">
+        <img src="assets/skeleton-crocodile.jpg" alt="" />
+        <div class="info">
+          <div class="row"><span>Format</span><span class="v">Plenaries · Talks · Posters</span></div>
+          <div class="row"><span>Languages</span><span class="v">English · Spanish</span></div>
+          <div class="row"><span>Modality</span><span class="v">In-person + Online</span></div>
+          <div class="row"><span>Detailed schedule</span><span class="v">Released Feb · 2027</span></div>
+        </div>
+      </div>
+
+      <ol class="timeline">
+        <li>
+          <div class="day">22<span class="month">JUN · MON</span></div>
+          <div class="desc">
+            <h4>Pre-symposium Workshops</h4>
+            <p>Specialized workshops on geometric morphometrics, paleohistology and 3D reconstruction.</p>
+          </div>
+        </li>
+        <li>
+          <div class="day">25<span class="month">JUN · THU</span></div>
+          <div class="desc">
+            <h4>Opening Ceremony &amp; Day 1</h4>
+            <p>Welcome reception at UNMSM, opening keynote and first scientific session.</p>
+          </div>
+        </li>
+        <li>
+          <div class="day">26<span class="month">JUN · FRI</span></div>
+          <div class="desc">
+            <h4>Symposium Day 2</h4>
+            <p>Full day of plenaries, contributed talks and the main poster session.</p>
+          </div>
+        </li>
+        <li>
+          <div class="day">27<span class="month">JUN · SAT</span></div>
+          <div class="desc">
+            <h4>Symposium Day 3 &amp; Closing</h4>
+            <p>Closing keynotes, awards ceremony and conference dinner at Centro de Lima.</p>
+          </div>
+        </li>
+        <li>
+          <div class="day">28<span class="month">JUN · SUN</span></div>
+          <div class="desc">
+            <h4>Museum Day</h4>
+            <p>Guided visit to the Museo de Historia Natural collections of UNMSM.</p>
+          </div>
+        </li>
+        <li>
+          <div class="day">02<span class="month">JUL · THU</span></div>
+          <div class="desc">
+            <h4>Pisco-Ica Fieldtrip</h4>
+            <p>Optional 4-day expedition through the Sacaco and Pisco Basin fossil sites.</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ==== FEES ==== -->
+  <section id="fees">
+    <div class="section-head reveal">
+      <div>
+        <div class="section-eyebrow"><span class="num">04</span>FEES</div>
+        <h2 class="section-title">Fair pricing, <em>global reach.</em></h2>
+      </div>
+      <div class="section-side">
+        Two-tier registration with reduced rates for attendees from Global South countries and for students at all levels. Online attendance available at a flat reduced rate.
+      </div>
+    </div>
+
+    <div class="reveal">
+      <div class="fees-tabs" role="tablist">
+        <button class="active" data-tab="early">EARLY BIRD · UNTIL OCT 31, 2026</button>
+        <button data-tab="late">LATE BIRD · NOV 1, 2026 — JUN 30, 2027</button>
+      </div>
+
+      <div class="fees-grid">
+        <div class="fee-card featured">
+          <h3>Global South</h3>
+          <div class="region">REDUCED RATES</div>
+          <ul class="fee-list" id="fees-south">
+            <li><span class="label-l">Professional</span><span class="price"><span class="currency">S/</span>672</span></li>
+            <li><span class="label-l">PhD students &amp; candidates</span><span class="price"><span class="currency">S/</span>336</span></li>
+            <li><span class="label-l">Undergraduate &amp; Master's</span><span class="price"><span class="currency">S/</span>168</span></li>
+            <li><span class="label-l">Online attendant</span><span class="price"><span class="currency">S/</span>140</span></li>
+          </ul>
+        </div>
+        <div class="fee-card">
+          <h3>Global North</h3>
+          <div class="region">STANDARD RATES</div>
+          <ul class="fee-list" id="fees-north">
+            <li><span class="label-l">Professional</span><span class="price"><span class="currency">S/</span>952</span></li>
+            <li><span class="label-l">PhD students &amp; candidates</span><span class="price"><span class="currency">S/</span>476</span></li>
+            <li><span class="label-l">Undergraduate &amp; Master's</span><span class="price"><span class="currency">S/</span>238</span></li>
+            <li><span class="label-l">Online attendant</span><span class="price"><span class="currency">S/</span>140</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==== VENUE ==== -->
+  <section id="venue">
+    <div class="section-head reveal">
+      <div>
+        <div class="section-eyebrow"><span class="num">05</span>VENUE</div>
+        <h2 class="section-title">Hosted at <em>UNMSM</em>, Lima.</h2>
+      </div>
+      <div class="section-side">
+        SECAD 2027 is organized by the Departamento de Paleontología de Vertebrados of the Museo de Historia Natural — UNMSM, in partnership with the Laboratorio de Paleontología y Evolución de Vertebrados of UPCH.
+      </div>
+    </div>
+
+    <div class="venue reveal">
+      <div class="venue-map">
+        <svg viewBox="0 0 600 420" preserveAspectRatio="xMidYMid slice">
+          <!-- Ocean shape -->
+          <path d="M0 220 Q 90 160 180 230 T 360 240 T 600 220 L 600 420 L 0 420 Z" fill="#0a1628"/>
+          <!-- Coastline -->
+          <path d="M0 220 Q 90 160 180 230 T 360 240 T 600 220" stroke="#5ee5d6" stroke-width="1" fill="none" opacity="0.5"/>
+          <!-- Latitude/longitude lines -->
+          <g stroke="#c8d1dc" stroke-width="0.3" opacity="0.25" stroke-dasharray="2 4">
+            <line x1="0" y1="100" x2="600" y2="100"/>
+            <line x1="0" y1="160" x2="600" y2="160"/>
+            <line x1="0" y1="280" x2="600" y2="280"/>
+            <line x1="0" y1="340" x2="600" y2="340"/>
+            <line x1="120" y1="0" x2="120" y2="420"/>
+            <line x1="240" y1="0" x2="240" y2="420"/>
+            <line x1="360" y1="0" x2="360" y2="420"/>
+            <line x1="480" y1="0" x2="480" y2="420"/>
+          </g>
+          <!-- Land curves -->
+          <path d="M120 0 L 200 0 Q 240 60 280 80 T 380 120 Q 420 150 440 200 L 440 230 Q 380 220 340 230 T 260 220 Q 220 200 180 200 L 180 140 Q 160 110 130 80 Z" fill="#0f2240" stroke="#1d3a66" stroke-width="0.5"/>
+          <!-- coordinates label -->
+          <text x="20" y="40" fill="#8a99ae" font-family="JetBrains Mono" font-size="10" letter-spacing="2">12°04'S · 77°02'W</text>
+          <text x="20" y="400" fill="#8a99ae" font-family="JetBrains Mono" font-size="10" letter-spacing="2">PACIFIC OCEAN — HUMBOLDT CURRENT</text>
+        </svg>
+        <div class="pin">
+          <div class="ring"></div>
+          <div class="core"></div>
+        </div>
+        <div class="city-label">LIMA · PERÚ</div>
+      </div>
+
+      <div class="venue-info">
+        <div class="venue-card">
+          <div class="k">ADDRESS</div>
+          <div class="v">Av. Gral. Juan Antonio Álvarez de Arenales 1256</div>
+          <p>Jesús María 15072 — Lima, Perú</p>
+        </div>
+        <div class="venue-card">
+          <div class="k">ORGANIZED BY</div>
+          <ul class="org-list">
+            <li>Departamento de Paleontología de Vertebrados — Museo de Historia Natural · UNMSM</li>
+            <li>Laboratorio de Paleontología y Evolución de Vertebrados · UPCH</li>
+          </ul>
+        </div>
+        <div class="venue-card">
+          <div class="k">CONTACT</div>
+          <div class="v" style="font-family: var(--font-mono); font-size: 14px;">secad2027@gmail.com</div>
+          <p style="margin-top:6px">Follow on social media · #SECAD2027</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==== COMMITTEE ==== -->
+  <section id="committee">
+    <div class="section-head reveal">
+      <div>
+        <div class="section-eyebrow"><span class="num">06</span>ORGANIZING COMMITTEE</div>
+        <h2 class="section-title">The team behind <em>SECAD 2027.</em></h2>
+      </div>
+      <div class="section-side">
+        Senior researchers and curators from UNMSM, UPCH and partner institutions across Perú coordinating science, logistics, finance and outreach.
+      </div>
+    </div>
+
+    <div class="committee-grid reveal-stagger">
+      <div class="committee-card">
+        <div class="bar"></div>
+        <div class="role">President</div>
+        <div class="name">Rodolfo Salas-Gismondi</div>
+        <div class="deg">PhD</div>
+      </div>
+      <div class="committee-card">
+        <div class="bar"></div>
+        <div class="role">Vice-president</div>
+        <div class="name">Aldo Benites-Palomino</div>
+        <div class="deg">PhD</div>
+      </div>
+      <div class="committee-card">
+        <div class="bar"></div>
+        <div class="role">Secretary</div>
+        <div class="name">Leonardo Hostos-Olivera</div>
+        <div class="deg">MSc</div>
+      </div>
+      <div class="committee-card">
+        <div class="bar"></div>
+        <div class="role">Scientific Chair</div>
+        <div class="name">Rafael Varas-Malca</div>
+        <div class="deg">MSc</div>
+      </div>
+      <div class="committee-card">
+        <div class="bar"></div>
+        <div class="role">Logistics Chair</div>
+        <div class="name">Patricia Carrasco-Zúñiga</div>
+        <div class="deg">MSc</div>
+      </div>
+      <div class="committee-card">
+        <div class="bar"></div>
+        <div class="role">Finance Chair</div>
+        <div class="name">Camila Zamora-Vega</div>
+        <div class="deg">MSc</div>
+      </div>
+      <div class="committee-card">
+        <div class="bar"></div>
+        <div class="role">Outreach Chair</div>
+        <div class="name">Fernando Del Aguila</div>
+        <div class="deg">MSc</div>
+      </div>
+      <div class="committee-card" style="background: var(--peru); color: var(--ivory); border-color: var(--peru);">
+        <div class="bar" style="background: var(--ivory)"></div>
+        <div class="role" style="color: var(--ivory); opacity: .8;">Join us</div>
+        <div class="name">Become a sponsor</div>
+        <div class="deg" style="color: var(--ivory); opacity: .8;">→ secad2027@gmail.com</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==== REGISTER CTA ==== -->
+  <section id="register">
+    <div class="register-cta reveal">
+      <div class="section-eyebrow" style="justify-content:center;"><span class="num">07</span>REGISTRATION</div>
+      <h2>See you in <span style="color:var(--cyan); font-style: italic; font-family: var(--font-cond);">Lima.</span></h2>
+      <p>Registration follows a simple two-step process — fill the Google form, validate your category, and we'll send your payment link by email.</p>
+      <a class="btn-primary" href="#" style="margin: 0 auto;">
+        Open Google Form
+        <span class="arrow">
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 10 L10 2 M5 2 H10 V7" stroke="currentColor" stroke-width="1.5"/></svg>
+        </span>
+      </a>
+
+      <div class="steps">
+        <div class="step">
+          <div class="n">01</div>
+          <h4>Register</h4>
+          <ul>
+            <li>Fill the Google registration form and select your category</li>
+            <li>PhD, Master's and Undergraduate participants must upload a verifying document</li>
+            <li>Once your category is validated, you receive a payment link by email</li>
+          </ul>
+        </div>
+        <div class="step">
+          <div class="n">02</div>
+          <h4>Confirm</h4>
+          <ul>
+            <li>Complete the payment using the provided link</li>
+            <li>Reply to the email with your payment receipt (voucher)</li>
+            <li>You will receive your final confirmation within 5 working days</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="foot-grid">
+    <div class="foot-brand">
+      <h3>SECAD 2027</h3>
+      <p>11<sup>th</sup> International Meeting on Secondary Adaptation of Tetrapods to Life in Water — Lima, Perú · June 22 – July 02, 2027.</p>
+    </div>
+    <div class="foot-col">
+      <h5>EVENT</h5>
+      <a href="#about">Scientific Scope</a>
+      <a href="#keynotes">Keynote Speakers</a>
+      <a href="#program">Program</a>
+      <a href="#fees">Fees</a>
+    </div>
+    <div class="foot-col">
+      <h5>LOCATION</h5>
+      <a href="#venue">Venue</a>
+      <a href="#">Travel &amp; Visa</a>
+      <a href="#">Accommodation</a>
+      <a href="#">About Lima</a>
+    </div>
+    <div class="foot-col">
+      <h5>CONTACT</h5>
+      <a href="mailto:secad2027@gmail.com">secad2027@gmail.com</a>
+      <a href="#">Instagram</a>
+      <a href="#">X / Twitter</a>
+      <a href="#">LinkedIn</a>
+    </div>
+  </div>
+  <div class="foot-bar">
+    <div>© 2026 SECAD · UNMSM &amp; UPCH</div>
+    <div>11<sup>TH</sup> EDITION · LIMA · PERÚ</div>
+    <div>#SECAD2027</div>
+  </div>
+</footer>
+
+<!-- ==== SCRIPTS ==== -->
+<script>
+  // Nav scroll style
+  const nav = document.getElementById('nav');
+  const onScroll = () => {
+    if (window.scrollY > 40) nav.classList.add('scrolled');
+    else nav.classList.remove('scrolled');
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  // Mobile drawer
+  const drawer = document.getElementById('drawer');
+  document.getElementById('menuBtn').addEventListener('click', () => drawer.classList.add('open'));
+  document.getElementById('closeBtn').addEventListener('click', () => drawer.classList.remove('open'));
+  drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => drawer.classList.remove('open')));
+
+  // Reveal observer
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) {
+      if (e.isIntersecting) {
+        e.target.classList.add('in');
+        io.unobserve(e.target);
+      }
+    }
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal, .reveal-stagger').forEach(el => io.observe(el));
+
+  // Scroll rail active state
+  const rail = document.getElementById('rail');
+  const segs = rail.querySelectorAll('.seg');
+  const sections = Array.from(segs).map(s => document.getElementById(s.dataset.target));
+  const railIO = new IntersectionObserver((entries) => {
+    for (const e of entries) {
+      if (e.isIntersecting) {
+        const idx = sections.indexOf(e.target);
+        segs.forEach((s, i) => s.classList.toggle('active', i === idx));
+      }
+    }
+  }, { threshold: 0.4 });
+  sections.forEach(s => s && railIO.observe(s));
+  segs.forEach(s => s.addEventListener('click', () => {
+    const t = document.getElementById(s.dataset.target);
+    t && t.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }));
+
+  // Countdown to early bird close (Oct 31, 2026 23:59:59 Lima time, UTC-5)
+  const target = new Date('2026-11-01T04:59:59Z').getTime();
+  const cd = {
+    d: document.getElementById('cd-d'),
+    h: document.getElementById('cd-h'),
+    m: document.getElementById('cd-m'),
+    s: document.getElementById('cd-s'),
+  };
+  function tick() {
+    const now = Date.now();
+    let diff = Math.max(0, target - now);
+    const d = Math.floor(diff / 86400000); diff -= d * 86400000;
+    const h = Math.floor(diff / 3600000); diff -= h * 3600000;
+    const m = Math.floor(diff / 60000); diff -= m * 60000;
+    const s = Math.floor(diff / 1000);
+    const pad = n => String(n).padStart(2, '0');
+    cd.d.textContent = pad(d);
+    cd.h.textContent = pad(h);
+    cd.m.textContent = pad(m);
+    cd.s.textContent = pad(s);
+  }
+  tick();
+  setInterval(tick, 1000);
+
+  // Fees tab toggle
+  const earlySouth = ['672', '336', '168', '140'];
+  const earlyNorth = ['952', '476', '238', '140'];
+  const lateSouth = ['840', '420', '210', '175'];
+  const lateNorth = ['1,190', '595', '297', '175'];
+  const tabs = document.querySelectorAll('.fees-tabs button');
+  tabs.forEach(t => t.addEventListener('click', () => {
+    tabs.forEach(x => x.classList.remove('active'));
+    t.classList.add('active');
+    const isEarly = t.dataset.tab === 'early';
+    const south = isEarly ? earlySouth : lateSouth;
+    const north = isEarly ? earlyNorth : lateNorth;
+    document.querySelectorAll('#fees-south .price').forEach((el, i) => {
+      el.innerHTML = '<span class="currency">S/</span>' + south[i];
+    });
+    document.querySelectorAll('#fees-north .price').forEach((el, i) => {
+      el.innerHTML = '<span class="currency">S/</span>' + north[i];
+    });
+  }));
+
+  // Hero parallax for big logo
+  const heroLogo = document.querySelector('.hero-logo-bg');
+  if (heroLogo) {
+    window.addEventListener('scroll', () => {
+      const y = window.scrollY;
+      if (y < window.innerHeight * 1.2) {
+        heroLogo.style.transform = `translateY(${y * 0.3}px) rotate(${y * 0.04}deg)`;
+      }
+    }, { passive: true });
+  }
+</script>
+
+</body>
+</html>

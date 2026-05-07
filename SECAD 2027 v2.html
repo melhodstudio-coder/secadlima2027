@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SECAD 2027 — Lima, Perú · Secondary Adaptation of Tetrapods to Life in Water</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo+Narrow:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="SECAD-secciones/css/01-base.css">
+  <link rel="stylesheet" href="SECAD-secciones/css/02-section-shell.css">
+  <link rel="stylesheet" href="SECAD-secciones/css/03-header.css">
+  <link rel="stylesheet" href="SECAD-secciones/css/04-hero.css">
+  <link rel="stylesheet" href="SECAD-secciones/css/05-scope.css">
+  <link rel="stylesheet" href="SECAD-secciones/css/06-keynotes.css">
+  <link rel="stylesheet" href="SECAD-secciones/css/07-program.css">
+  <link rel="stylesheet" href="SECAD-secciones/css/08-fees.css">
+  <link rel="stylesheet" href="SECAD-secciones/css/09-venue.css">
+  <link rel="stylesheet" href="SECAD-secciones/css/10-committee.css">
+  <link rel="stylesheet" href="SECAD-secciones/css/11-register.css">
+  <link rel="stylesheet" href="SECAD-secciones/css/12-footer.css">
+</head>
+<body>
+  <!-- Fondo global con grid + halos -->
+  <div class="field-bg" aria-hidden="true"></div>
+
+  <!-- Wrapper principal -->
+  <main>
+
+    <!-- ============================================== -->
+    <!-- SECTION: 03-header -->
+    <!-- ============================================== -->
+    <!-- =================================================================
+         03 — HEADER / NAV
+         Encabezado fijo + scroll-rail lateral + drawer móvil
+         CSS:  ../css/03-header.css
+         JS:   ../js/header.js
+         ================================================================= -->
+
+    <nav class="nav" id="nav">
+      <div class="nav-logo" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+        <div class="ring">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M3 12c0 4.97 4.03 9 9 9s9-4.03 9-9c0-3-1-5.5-3-7" stroke="#c8d1dc" stroke-width="1.4" stroke-linecap="round"></path>
+            <path d="M5 8c2-2.5 5-3.5 8-2.5" stroke="#5ee5d6" stroke-width="1.4" stroke-linecap="round"></path>
+            <circle cx="16" cy="9" r="1" fill="#e63946"></circle>
+          </svg>
+        </div>
+        <div>
+          <div class="name">SECAD</div>
+          <div class="sub">2027 / LIMA · PERÚ</div>
+        </div>
+      </div>
+      <div class="nav-links">
+        <a href="#about">Scope</a>
+        <a href="#keynotes">Keynotes</a>
+        <a href="#program">Program</a>
+        <a href="#fees">Fees</a>
+        <a href="#venue">Venue</a>
+        <a href="#committee">Committee</a>
+      </div>
+      <a class="nav-cta" href="#register">
+        <span class="dot"></span>
+        <span class="lbl">Register Now</span>
+      </a>
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu">
+        <svg width="18" height="14" viewBox="0 0 18 14" fill="none">
+          <path d="M0 1h18M0 7h18M0 13h12" stroke="currentColor" stroke-width="1.5"></path>
+        </svg>
+      </button>
+    </nav>
+
+    <div class="mobile-drawer" id="drawer">
+      <button class="close" id="closeBtn">×</button>
+      <a href="#about">Scope</a>
+      <a href="#keynotes">Keynotes</a>
+      <a href="#program">Program</a>
+      <a href="#fees">Fees</a>
+      <a href="#venue">Venue</a>
+      <a href="#committee">Committee</a>
+      <a href="#register">Register</a>
+    </div>
+
+    <div class="scroll-rail" id="rail">
+      <div class="seg active" data-target="hero"></div>
+      <div class="seg" data-target="about"></div>
+      <div class="seg" data-target="keynotes"></div>
+      <div class="seg" data-target="program"></div>
+      <div class="seg" data-target="fees"></div>
+      <div class="seg" data-target="venue"></div>
+      <div class="seg" data-target="committee"></div>
+      <div class="seg" data-target="register"></div>
+      <div class="label">SCROLL</div>
+    </div>
+
+
+    <!-- ============================================== -->
+    <!-- SECTION: 04-hero -->
+    <!-- ============================================== -->
+    <!-- =================================================================
+         04 — HERO
+         Bloque principal con título, countdown, parallax y marquee
+         CSS:  ../css/04-hero.css
+         JS:   ../js/hero.js  (countdown + parallax)
+         ================================================================= -->
+
+    <section class="hero" id="hero">
+      <div class="corner-tick">[01] · 11<sup>TH</sup> INTERNATIONAL MEETING</div>
+
+      <!-- Logo orbital decorativo -->
+      <svg class="hero-logo-bg" viewBox="0 0 400 400" fill="none" aria-hidden="true">
+        <circle cx="200" cy="200" r="170" stroke="#c8d1dc" stroke-width="0.5" stroke-dasharray="2 4"></circle>
+        <circle cx="200" cy="200" r="140" stroke="#5ee5d6" stroke-width="0.4"></circle>
+        <path d="M70 200 Q 100 110 200 90 T 330 200 Q 320 290 220 310 T 70 200 Z" stroke="#c8d1dc" stroke-width="1" fill="none"></path>
+        <g stroke="#c8d1dc" stroke-width="1">
+          <line x1="80" y1="180" x2="78" y2="170"></line>
+          <line x1="100" y1="140" x2="96" y2="132"></line>
+          <line x1="140" y1="110" x2="136" y2="100"></line>
+          <line x1="190" y1="92" x2="190" y2="80"></line>
+          <line x1="240" y1="98" x2="244" y2="86"></line>
+          <line x1="290" y1="130" x2="296" y2="122"></line>
+          <line x1="320" y1="180" x2="328" y2="174"></line>
+          <line x1="320" y1="220" x2="328" y2="226"></line>
+          <line x1="290" y1="270" x2="296" y2="278"></line>
+          <line x1="240" y1="300" x2="244" y2="312"></line>
+          <line x1="190" y1="306" x2="190" y2="318"></line>
+          <line x1="140" y1="290" x2="136" y2="300"></line>
+          <line x1="100" y1="260" x2="96" y2="268"></line>
+          <line x1="80" y1="220" x2="78" y2="230"></line>
+        </g>
+        <text x="200" y="195" text-anchor="middle" fill="#c8d1dc" font-family="Archivo Black" font-size="56" letter-spacing="2">SECAD</text>
+        <text x="200" y="220" text-anchor="middle" fill="#c8d1dc" font-family="JetBrains Mono" font-size="11" letter-spacing="6">LIMA · PERÚ · 2027</text>
+      </svg>
+
+      <div class="hero-tag">
+        <span class="bar"></span>
+        <span>JUN 22 — JUL 02 / 2027</span>
+        <span class="live"><span class="dot"></span>EARLY BIRD OPEN</span>
+      </div>
+
+      <h1 class="hero-title">
+        <span class="row"><span>Tetrapods,</span></span>
+        <span class="row r2"><span>back to the <span class="accent">deep</span></span></span>
+        <span class="row r3"><span><span class="underline">in Lima.</span></span></span>
+      </h1>
+
+      <div class="hero-bottom">
+        <div>
+          <p class="hero-lede">
+            The <strong>11<sup>th</sup> International Meeting on Secondary Adaptation of Tetrapods to Life in Water</strong> brings the global paleontology community to Lima for ten days of keynotes, fieldwork, workshops and the longest-running conversation about how vertebrates went back to the sea.
+          </p>
+          <div class="hero-cta-row">
+            <a class="btn-primary" href="#register">
+              Register now
+              <span class="arrow">
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 10 L10 2 M5 2 H10 V7" stroke="currentColor" stroke-width="1.5"></path></svg>
+              </span>
+            </a>
+            <a class="btn-ghost" href="#program">
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="1.5"></path></svg>
+              View program
+            </a>
+            <a class="btn-ghost" href="#" download>
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 1v9m0 0L3 6m4 4l4-4M1 13h12" stroke="currentColor" stroke-width="1.5"></path></svg>
+              Preliminary PDF
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-card">
+          <div class="label">EARLY BIRD CLOSES IN</div>
+          <div class="countdown" id="countdown">
+            <div class="cell"><div class="num" id="cd-d">—</div><div class="unit">DAYS</div></div>
+            <div class="cell"><div class="num" id="cd-h">—</div><div class="unit">HRS</div></div>
+            <div class="cell"><div class="num" id="cd-m">—</div><div class="unit">MIN</div></div>
+            <div class="cell"><div class="num" id="cd-s">—</div><div class="unit">SEC</div></div>
+          </div>
+          <div class="meta">
+            <div class="item"><div class="k">CITY</div><div class="v">Lima, Perú</div></div>
+            <div class="item"><div class="k">VENUE</div><div class="v">UNMSM · Jesús María</div></div>
+            <div class="item"><div class="k">EDITION</div><div class="v">11<sup>th</sup> SECAD</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Marquee strip de taxa -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>Mosasaurs</span><span>Cetaceans</span><span>Ichthyosaurs</span><span>Pinnipeds</span><span>Sirenians</span><span>Plesiosaurs</span><span>Crocodyliforms</span><span>Sea Turtles</span><span>Hesperornithes</span><span>Penguins</span>
+        <span>Mosasaurs</span><span>Cetaceans</span><span>Ichthyosaurs</span><span>Pinnipeds</span><span>Sirenians</span><span>Plesiosaurs</span><span>Crocodyliforms</span><span>Sea Turtles</span><span>Hesperornithes</span><span>Penguins</span>
+      </div>
+    </div>
+
+
+    <!-- ============================================== -->
+    <!-- SECTION: 05-scope -->
+    <!-- ============================================== -->
+    <!-- =================================================================
+         05 — SCOPE / ABOUT
+         Alcance científico + 4 stat-cards
+         CSS:  ../css/05-scope.css
+         ================================================================= -->
+
+    <section id="about">
+      <div class="section-head reveal">
+        <div>
+          <div class="section-eyebrow"><span class="num">01</span>SCIENTIFIC SCOPE</div>
+          <h2 class="section-title">Where evolution returned <em>to the water.</em></h2>
+        </div>
+        <div class="section-side">
+          SECAD is the world reference meeting for researchers studying how terrestrial tetrapods independently re-conquered aquatic environments — from Triassic ichthyosaurs to modern cetaceans. Lima 2027 will be the eleventh chapter, hosted from one of the richest fossil coastlines on Earth.
+        </div>
+      </div>
+
+      <div class="about-grid reveal-stagger">
+        <div class="about-image">
+          <img src="SECAD-secciones/assets/whale-fish.jpg" alt="Marine tetrapod" />
+          <div class="overlay"></div>
+          <div class="badge"><span class="dot"></span>SACACO · MIOCENE COAST · PERÚ</div>
+        </div>
+
+        <div class="stat-grid">
+          <div class="stat-card">
+            <div class="stat-num"><em>10</em>D</div>
+            <div class="stat-label">PROGRAM</div>
+            <div class="stat-desc">Three-day symposium plus workshops, museum visits and a Pisco-Ica fieldtrip.</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num"><em>06</em></div>
+            <div class="stat-label">KEYNOTE SPEAKERS</div>
+            <div class="stat-desc">Leading researchers across cetaceans, ichthyosaurs, sirenians and crocodyliforms.</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num">+<em>40</em></div>
+            <div class="stat-label">COUNTRIES</div>
+            <div class="stat-desc">A truly global community gathering on the Pacific coast of South America.</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num">11<em>th</em></div>
+            <div class="stat-label">EDITION</div>
+            <div class="stat-desc">Continuing the SECAD legacy founded to bring the field together every two years.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ============================================== -->
+    <!-- SECTION: 06-keynotes -->
+    <!-- ============================================== -->
+    <!-- =================================================================
+         06 — KEYNOTES
+         6 tarjetas de ponentes principales
+         CSS:  ../css/06-keynotes.css
+         ================================================================= -->
+
+    <section id="keynotes" class="keynote-section">
+      <div class="section-head reveal">
+        <div>
+          <div class="section-eyebrow"><span class="num">02</span>KEYNOTE SPEAKERS</div>
+          <h2 class="section-title">Six voices shaping the <em>field today.</em></h2>
+        </div>
+        <div class="section-side">
+          Confirmed speakers will deliver the central lectures of the symposium. Their work spans the molecular, morphological and ecological dimensions of secondary aquatic adaptation.
+        </div>
+      </div>
+
+      <div class="keynotes reveal-stagger">
+        <article class="keynote">
+          <span class="index">K · 01</span>
+          <div class="photo">DF</div>
+          <div class="role">Cambridge / UK</div>
+          <h3 class="name">Dr. Daniel Field</h3>
+          <p class="topic">Avian evolutionary radiations and the mesozoic origins of marine birds.</p>
+        </article>
+        <article class="keynote">
+          <span class="index">K · 02</span>
+          <div class="photo">MB</div>
+          <div class="role">CONICET / Argentina</div>
+          <h3 class="name">Dr. Mónica Buono</h3>
+          <p class="topic">Mysticeti diversification and feeding ecology along the Patagonian shelf.</p>
+        </article>
+        <article class="keynote">
+          <span class="index">K · 03</span>
+          <div class="photo">JP</div>
+          <div class="role">U. Magallanes / Chile</div>
+          <h3 class="name">Dr. Judith Pardo</h3>
+          <p class="topic">Ichthyosaur paleobiology and high-latitude marine ecosystems.</p>
+        </article>
+        <article class="keynote">
+          <span class="index">K · 04</span>
+          <div class="photo">JV</div>
+          <div class="role">NHM Los Angeles / USA</div>
+          <h3 class="name">Dr. Jorge Vélez-Juarbe</h3>
+          <p class="topic">Sirenian and odontocete radiations of the Caribbean and Pacific.</p>
+        </article>
+        <article class="keynote">
+          <span class="index">K · 05</span>
+          <div class="photo">PB</div>
+          <div class="role">MLP / Argentina</div>
+          <h3 class="name">Dr. Paula Bona</h3>
+          <p class="topic">Paleogene crocodyliform evolution and marine niche occupation.</p>
+        </article>
+        <article class="keynote">
+          <span class="index">K · 06</span>
+          <div class="photo">EA</div>
+          <div class="role">MfN Berlin / Germany</div>
+          <h3 class="name">Dr. Eli Amson</h3>
+          <p class="topic">Bone microstructure as a window into aquatic adaptation across taxa.</p>
+        </article>
+      </div>
+    </section>
+
+
+    <!-- ============================================== -->
+    <!-- SECTION: 07-program -->
+    <!-- ============================================== -->
+    <!-- =================================================================
+         07 — PROGRAM
+         Imagen + timeline de 6 hitos del programa
+         CSS:  ../css/07-program.css
+         ================================================================= -->
+
+    <section id="program">
+      <div class="section-head reveal">
+        <div>
+          <div class="section-eyebrow"><span class="num">03</span>PROGRAM</div>
+          <h2 class="section-title">Ten days, three formats, <em>one ocean.</em></h2>
+        </div>
+        <div class="section-side">
+          Mornings of plenary lectures, afternoons of contributed talks and posters, plus optional pre-symposium workshops and a multi-day fieldtrip to the Pisco-Ica desert — among the world's richest Cenozoic marine fossil records.
+        </div>
+      </div>
+
+      <div class="program reveal-stagger">
+        <div class="program-image">
+          <img src="SECAD-secciones/assets/skeleton-crocodile.jpg" alt="" />
+          <div class="info">
+            <div class="row"><span>Format</span><span class="v">Plenaries · Talks · Posters</span></div>
+            <div class="row"><span>Languages</span><span class="v">English · Spanish</span></div>
+            <div class="row"><span>Modality</span><span class="v">In-person + Online</span></div>
+            <div class="row"><span>Detailed schedule</span><span class="v">Released Feb · 2027</span></div>
+          </div>
+        </div>
+
+        <ol class="timeline">
+          <li>
+            <div class="day">22<span class="month">JUN · MON</span></div>
+            <div class="desc">
+              <h4>Pre-symposium Workshops</h4>
+              <p>Specialized workshops on geometric morphometrics, paleohistology and 3D reconstruction.</p>
+            </div>
+          </li>
+          <li>
+            <div class="day">25<span class="month">JUN · THU</span></div>
+            <div class="desc">
+              <h4>Opening Ceremony &amp; Day 1</h4>
+              <p>Welcome reception at UNMSM, opening keynote and first scientific session.</p>
+            </div>
+          </li>
+          <li>
+            <div class="day">26<span class="month">JUN · FRI</span></div>
+            <div class="desc">
+              <h4>Symposium Day 2</h4>
+              <p>Full day of plenaries, contributed talks and the main poster session.</p>
+            </div>
+          </li>
+          <li>
+            <div class="day">27<span class="month">JUN · SAT</span></div>
+            <div class="desc">
+              <h4>Symposium Day 3 &amp; Closing</h4>
+              <p>Closing keynotes, awards ceremony and conference dinner at Centro de Lima.</p>
+            </div>
+          </li>
+          <li>
+            <div class="day">28<span class="month">JUN · SUN</span></div>
+            <div class="desc">
+              <h4>Museum Day</h4>
+              <p>Guided visit to the Museo de Historia Natural collections of UNMSM.</p>
+            </div>
+          </li>
+          <li>
+            <div class="day">02<span class="month">JUL · THU</span></div>
+            <div class="desc">
+              <h4>Pisco-Ica Fieldtrip</h4>
+              <p>Optional 4-day expedition through the Sacaco and Pisco Basin fossil sites.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+
+    <!-- ============================================== -->
+    <!-- SECTION: 08-fees -->
+    <!-- ============================================== -->
+    <!-- =================================================================
+         08 — FEES
+         Toggle Early/Late + 2 tarjetas (Global South / Global North)
+         CSS:  ../css/08-fees.css
+         JS:   ../js/fees.js
+         ================================================================= -->
+
+    <section id="fees">
+      <div class="section-head reveal">
+        <div>
+          <div class="section-eyebrow"><span class="num">04</span>FEES</div>
+          <h2 class="section-title">Fair pricing, <em>global reach.</em></h2>
+        </div>
+        <div class="section-side">
+          Two-tier registration with reduced rates for attendees from Global South countries and for students at all levels. Online attendance available at a flat reduced rate.
+        </div>
+      </div>
+
+      <div class="reveal">
+        <div class="fees-tabs" role="tablist">
+          <button class="active" data-tab="early">EARLY BIRD · UNTIL OCT 31, 2026</button>
+          <button data-tab="late">LATE BIRD · NOV 1, 2026 — JUN 30, 2027</button>
+        </div>
+
+        <div class="fees-grid">
+          <div class="fee-card featured">
+            <h3>Global South</h3>
+            <div class="region">REDUCED RATES</div>
+            <ul class="fee-list" id="fees-south">
+              <li><span class="label-l">Professional</span><span class="price"><span class="currency">S/</span>672</span></li>
+              <li><span class="label-l">PhD students &amp; candidates</span><span class="price"><span class="currency">S/</span>336</span></li>
+              <li><span class="label-l">Undergraduate &amp; Master's</span><span class="price"><span class="currency">S/</span>168</span></li>
+              <li><span class="label-l">Online attendant</span><span class="price"><span class="currency">S/</span>140</span></li>
+            </ul>
+          </div>
+          <div class="fee-card">
+            <h3>Global North</h3>
+            <div class="region">STANDARD RATES</div>
+            <ul class="fee-list" id="fees-north">
+              <li><span class="label-l">Professional</span><span class="price"><span class="currency">S/</span>952</span></li>
+              <li><span class="label-l">PhD students &amp; candidates</span><span class="price"><span class="currency">S/</span>476</span></li>
+              <li><span class="label-l">Undergraduate &amp; Master's</span><span class="price"><span class="currency">S/</span>238</span></li>
+              <li><span class="label-l">Online attendant</span><span class="price"><span class="currency">S/</span>140</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ============================================== -->
+    <!-- SECTION: 09-venue -->
+    <!-- ============================================== -->
+    <!-- =================================================================
+         09 — VENUE
+         Mapa SVG de Lima + tarjetas de información
+         CSS:  ../css/09-venue.css
+         ================================================================= -->
+
+    <section id="venue">
+      <div class="section-head reveal">
+        <div>
+          <div class="section-eyebrow"><span class="num">05</span>VENUE</div>
+          <h2 class="section-title">Hosted at <em>UNMSM</em>, Lima.</h2>
+        </div>
+        <div class="section-side">
+          SECAD 2027 is organized by the Departamento de Paleontología de Vertebrados of the Museo de Historia Natural — UNMSM, in partnership with the Laboratorio de Paleontología y Evolución de Vertebrados of UPCH.
+        </div>
+      </div>
+
+      <div class="venue reveal">
+        <div class="venue-map">
+          <svg viewBox="0 0 600 420" preserveAspectRatio="xMidYMid slice">
+            <path d="M0 220 Q 90 160 180 230 T 360 240 T 600 220 L 600 420 L 0 420 Z" fill="#0a1628"></path>
+            <path d="M0 220 Q 90 160 180 230 T 360 240 T 600 220" stroke="#5ee5d6" stroke-width="1" fill="none" opacity="0.5"></path>
+            <g stroke="#c8d1dc" stroke-width="0.3" opacity="0.25" stroke-dasharray="2 4">
+              <line x1="0" y1="100" x2="600" y2="100"></line>
+              <line x1="0" y1="160" x2="600" y2="160"></line>
+              <line x1="0" y1="280" x2="600" y2="280"></line>
+              <line x1="0" y1="340" x2="600" y2="340"></line>
+              <line x1="120" y1="0" x2="120" y2="420"></line>
+              <line x1="240" y1="0" x2="240" y2="420"></line>
+              <line x1="360" y1="0" x2="360" y2="420"></line>
+              <line x1="480" y1="0" x2="480" y2="420"></line>
+            </g>
+            <path d="M120 0 L 200 0 Q 240 60 280 80 T 380 120 Q 420 150 440 200 L 440 230 Q 380 220 340 230 T 260 220 Q 220 200 180 200 L 180 140 Q 160 110 130 80 Z" fill="#0f2240" stroke="#1d3a66" stroke-width="0.5"></path>
+            <text x="20" y="40" fill="#8a99ae" font-family="JetBrains Mono" font-size="10" letter-spacing="2">12°04'S · 77°02'W</text>
+            <text x="20" y="400" fill="#8a99ae" font-family="JetBrains Mono" font-size="10" letter-spacing="2">PACIFIC OCEAN — HUMBOLDT CURRENT</text>
+          </svg>
+          <div class="pin">
+            <div class="ring"></div>
+            <div class="core"></div>
+          </div>
+          <div class="city-label">LIMA · PERÚ</div>
+        </div>
+
+        <div class="venue-info">
+          <div class="venue-card">
+            <div class="k">ADDRESS</div>
+            <div class="v">Av. Gral. Juan Antonio Álvarez de Arenales 1256</div>
+            <p>Jesús María 15072 — Lima, Perú</p>
+          </div>
+          <div class="venue-card">
+            <div class="k">ORGANIZED BY</div>
+            <ul class="org-list">
+              <li>Departamento de Paleontología de Vertebrados — Museo de Historia Natural · UNMSM</li>
+              <li>Laboratorio de Paleontología y Evolución de Vertebrados · UPCH</li>
+            </ul>
+          </div>
+          <div class="venue-card">
+            <div class="k">CONTACT</div>
+            <div class="v" style="font-family: var(--font-mono); font-size: 14px;">secad2027@gmail.com</div>
+            <p style="margin-top:6px">Follow on social media · #SECAD2027</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ============================================== -->
+    <!-- SECTION: 10-committee -->
+    <!-- ============================================== -->
+    <!-- =================================================================
+         10 — COMMITTEE
+         Grid de 8 tarjetas con el comité organizador
+         CSS:  ../css/10-committee.css
+         ================================================================= -->
+
+    <section id="committee">
+      <div class="section-head reveal">
+        <div>
+          <div class="section-eyebrow"><span class="num">06</span>ORGANIZING COMMITTEE</div>
+          <h2 class="section-title">The team behind <em>SECAD 2027.</em></h2>
+        </div>
+        <div class="section-side">
+          Senior researchers and curators from UNMSM, UPCH and partner institutions across Perú coordinating science, logistics, finance and outreach.
+        </div>
+      </div>
+
+      <div class="committee-grid reveal-stagger">
+        <div class="committee-card">
+          <div class="bar"></div>
+          <div class="role">President</div>
+          <div class="name">Rodolfo Salas-Gismondi</div>
+          <div class="deg">PhD</div>
+        </div>
+        <div class="committee-card">
+          <div class="bar"></div>
+          <div class="role">Vice-president</div>
+          <div class="name">Aldo Benites-Palomino</div>
+          <div class="deg">PhD</div>
+        </div>
+        <div class="committee-card">
+          <div class="bar"></div>
+          <div class="role">Secretary</div>
+          <div class="name">Leonardo Hostos-Olivera</div>
+          <div class="deg">MSc</div>
+        </div>
+        <div class="committee-card">
+          <div class="bar"></div>
+          <div class="role">Scientific Chair</div>
+          <div class="name">Rafael Varas-Malca</div>
+          <div class="deg">MSc</div>
+        </div>
+        <div class="committee-card">
+          <div class="bar"></div>
+          <div class="role">Logistics Chair</div>
+          <div class="name">Patricia Carrasco-Zúñiga</div>
+          <div class="deg">MSc</div>
+        </div>
+        <div class="committee-card">
+          <div class="bar"></div>
+          <div class="role">Finance Chair</div>
+          <div class="name">Camila Zamora-Vega</div>
+          <div class="deg">MSc</div>
+        </div>
+        <div class="committee-card">
+          <div class="bar"></div>
+          <div class="role">Outreach Chair</div>
+          <div class="name">Fernando Del Aguila</div>
+          <div class="deg">MSc</div>
+        </div>
+        <div class="committee-card" style="background: var(--peru); color: var(--ivory); border-color: var(--peru);">
+          <div class="bar" style="background: var(--ivory)"></div>
+          <div class="role" style="color: var(--ivory); opacity: .8;">Join us</div>
+          <div class="name">Become a sponsor</div>
+          <div class="deg" style="color: var(--ivory); opacity: .8;">→ secad2027@gmail.com</div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ============================================== -->
+    <!-- SECTION: 11-register -->
+    <!-- ============================================== -->
+    <!-- =================================================================
+         11 — REGISTER CTA
+         Bloque final con botón principal y los 2 pasos del proceso
+         CSS:  ../css/11-register.css
+         ================================================================= -->
+
+    <section id="register">
+      <div class="register-cta reveal">
+        <div class="section-eyebrow" style="justify-content:center;"><span class="num">07</span>REGISTRATION</div>
+        <h2>See you in <span style="color:var(--cyan); font-style: italic; font-family: var(--font-cond);">Lima.</span></h2>
+        <p>Registration follows a simple two-step process — fill the Google form, validate your category, and we'll send your payment link by email.</p>
+        <a class="btn-primary" href="#" style="margin: 0 auto;">
+          Open Google Form
+          <span class="arrow">
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 10 L10 2 M5 2 H10 V7" stroke="currentColor" stroke-width="1.5"></path></svg>
+          </span>
+        </a>
+
+        <div class="steps">
+          <div class="step">
+            <div class="n">01</div>
+            <h4>Register</h4>
+            <ul>
+              <li>Fill the Google registration form and select your category</li>
+              <li>PhD, Master's and Undergraduate participants must upload a verifying document</li>
+              <li>Once your category is validated, you receive a payment link by email</li>
+            </ul>
+          </div>
+          <div class="step">
+            <div class="n">02</div>
+            <h4>Confirm</h4>
+            <ul>
+              <li>Complete the payment using the provided link</li>
+              <li>Reply to the email with your payment receipt (voucher)</li>
+              <li>You will receive your final confirmation within 5 working days</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ============================================== -->
+    <!-- SECTION: 12-footer -->
+    <!-- ============================================== -->
+    <!-- =================================================================
+         12 — FOOTER
+         Pie de página con marca, columnas de enlaces y barra inferior
+         CSS:  ../css/12-footer.css
+         ================================================================= -->
+
+    <footer>
+      <div class="foot-grid">
+        <div class="foot-brand">
+          <h3>SECAD 2027</h3>
+          <p>11<sup>th</sup> International Meeting on Secondary Adaptation of Tetrapods to Life in Water — Lima, Perú · June 22 – July 02, 2027.</p>
+        </div>
+        <div class="foot-col">
+          <h5>EVENT</h5>
+          <a href="#about">Scientific Scope</a>
+          <a href="#keynotes">Keynote Speakers</a>
+          <a href="#program">Program</a>
+          <a href="#fees">Fees</a>
+        </div>
+        <div class="foot-col">
+          <h5>LOCATION</h5>
+          <a href="#venue">Venue</a>
+          <a href="#">Travel &amp; Visa</a>
+          <a href="#">Accommodation</a>
+          <a href="#">About Lima</a>
+        </div>
+        <div class="foot-col">
+          <h5>CONTACT</h5>
+          <a href="mailto:secad2027@gmail.com">secad2027@gmail.com</a>
+          <a href="#">Instagram</a>
+          <a href="#">X / Twitter</a>
+          <a href="#">LinkedIn</a>
+        </div>
+      </div>
+      <div class="foot-bar">
+        <div>© 2026 SECAD · UNMSM &amp; UPCH</div>
+        <div>11<sup>TH</sup> EDITION · LIMA · PERÚ</div>
+        <div>#SECAD2027</div>
+      </div>
+    </footer>
+
+
+  </main>
+
+  <!-- Scripts -->
+  <script src="SECAD-secciones/js/header.js"></script>
+  <script src="SECAD-secciones/js/hero.js"></script>
+  <script src="SECAD-secciones/js/fees.js"></script>
+  <script src="SECAD-secciones/js/reveal.js"></script>
+</body>
+</html>
